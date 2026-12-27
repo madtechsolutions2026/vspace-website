@@ -7,15 +7,15 @@
 <meta name="claude:search" content="Premium demo website for V SPACE, a study hall and co-working space in Ameenpur, Hyderabad. Visitors explore the study hall, co-working desks and private cabins, compare plans, pick a free seat on a live seat map, pay by UPI and get a QR seat pass. Dark forest green, brass and oak design with large interior photography, plus an owner dashboard preview.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--fg:#0e2a1e;--fg2:#173d2c;--brass:#c9a24b;--brass2:#e3c47c;--bg:light-dark(#f7f5f0,#0b1d15);--paper:light-dark(#ffffff,#102619);--ink:light-dark(#122219,#ecf1ed);--mut:light-dark(#66736b,#9fb1a6);--line:light-dark(#e4e1d8,#24402f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(36px,5vw,60px)}h2 em,h1 em{font-style:italic;color:var(--brass)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;font-feature-settings:"cv11","ss01";overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;line-height:1.06;margin:0;letter-spacing:-.035em}
+h2{font-size:clamp(32px,4.4vw,54px)}h2 em,h1 em{font-style:normal;color:var(--brass)}
 a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 section{padding:clamp(72px,10vw,128px) 0}
@@ -29,6 +29,20 @@ section{padding:clamp(72px,10vw,128px) 0}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 .note{font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* section flow: each section slides over the previous one with soft rounded top */
+body>section+section{position:relative;border-radius:40px 40px 0 0;margin-top:-40px;box-shadow:0 -24px 48px -28px rgba(8,24,15,.35)}
+@media(max-width:700px){body>section+section{border-radius:26px 26px 0 0;margin-top:-26px}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.rv>*{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.stag>*{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.in .stag>*,.stag.in>*{opacity:1;transform:none}
+.stag>*:nth-child(2){transition-delay:.07s}.stag>*:nth-child(3){transition-delay:.14s}.stag>*:nth-child(4){transition-delay:.21s}.stag>*:nth-child(5){transition-delay:.28s}.stag>*:nth-child(6){transition-delay:.35s}.stag>*:nth-child(7){transition-delay:.42s}.stag>*:nth-child(8){transition-delay:.49s}.stag>*:nth-child(n+9){transition-delay:.56s}
+.reveal-img{clip-path:inset(18% 0 0 0 round 4px);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1)}.in .reveal-img,.reveal-img.in{clip-path:inset(0 0 0 0 round 4px)}
+[data-par]{will-change:transform}
+.hero .wrap>*{animation:hin 1.1s cubic-bezier(.2,.7,.2,1) both}.hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.5s}
+@keyframes hin{from{opacity:0;transform:translateY(30px)}}
+@media (prefers-reduced-motion:reduce){.stag>*{opacity:1;transform:none}.reveal-img{clip-path:none}}
 </style>
 </head>
 <body>
@@ -38,7 +52,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background
 header.solid{background:rgba(14,42,30,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 header .wrap{display:flex;align-items:center;gap:28px;height:78px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo b{font:800 21px Manrope,sans-serif;letter-spacing:.14em}
+.logo b{font:800 21px Inter,sans-serif;letter-spacing:.14em}
 .logo small{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;opacity:.7;margin-top:-3px}
 nav{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:500}
 nav a{text-decoration:none;opacity:.85;position:relative}nav a:hover{opacity:1}
@@ -64,11 +78,11 @@ header .btn{min-height:44px;padding:0 22px}
 @keyframes zoom{from{transform:scale(1.08)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,21,.85),rgba(10,30,21,.35) 55%,rgba(10,30,21,0)),linear-gradient(0deg,rgba(10,30,21,.85),transparent 45%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:40px}
-.hero h1{font-size:clamp(52px,8.4vw,112px);max-width:11ch}
+.hero h1{font-size:clamp(44px,6.8vw,94px);max-width:12ch;font-weight:800;letter-spacing:-.045em}
 .hero p{font-size:clamp(17px,1.6vw,19px);max-width:470px;opacity:.88;margin:26px 0 34px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,8vw,96px);border-top:1px solid rgba(255,255,255,.22)}
-.facts div{padding:22px 20px 0 0}.facts b{display:block;font:400 clamp(26px,3vw,36px) "Instrument Serif",serif;color:var(--brass2)}.facts span{font-size:14px;opacity:.75}
+.facts div{padding:22px 20px 0 0}.facts b{display:block;font:700 clamp(26px,3vw,36px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--brass2)}.facts span{font-size:14px;opacity:.75}
 @media(max-width:700px){.hero::after{background:linear-gradient(0deg,rgba(10,30,21,.95) 10%,rgba(10,30,21,.3) 70%,rgba(10,30,21,.15))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="hero" id="top">
@@ -81,7 +95,7 @@ header .btn{min-height:44px;padding:0 22px}
   <h1>A calm place for <em>serious</em> work.</h1>
   <p>A premium study hall and co-working space for exam aspirants, students and professionals. Quiet desks, fast Wi-Fi, open from 5 AM to midnight.</p>
   <div class="cta"><a class="btn b-brass" href="#book">Reserve your seat</a><a class="btn b-line" href="#spaces">Explore the space</a></div>
-  <div class="facts">
+  <div class="facts stag in">
    <div><b>5 AM – 12 AM</b><span>Open every day</span></div>
    <div><b>₹1,800</b><span>Monthly plans from</span></div>
    <div><b id="fFree">--</b><span>Seats free right now</span></div>
@@ -92,14 +106,14 @@ header .btn{min-height:44px;padding:0 22px}
 
 <style>
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,90px);align-items:center}
-.intro .lead{font:400 clamp(30px,3.6vw,46px)/1.15 "Instrument Serif",serif}
+.intro .lead{font:600 clamp(26px,3vw,38px)/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
 .intro .lead em{color:var(--brass)}
 .intro p.body{color:var(--mut);font-size:17px;max-width:520px;margin:28px 0 0}
 .stack{position:relative;aspect-ratio:4/5}
 .stack img{position:absolute;object-fit:cover;border-radius:4px;box-shadow:0 30px 60px -30px rgba(10,30,21,.5)}
 .stack .a{left:0;top:0;width:78%;height:82%}
 .stack .b{right:0;bottom:0;width:48%;height:52%;border:8px solid var(--bg)}
-.sig{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap}.sig b{display:block;font:400 44px "Instrument Serif",serif;color:var(--fg2)}.sig span{font-size:14px;color:var(--mut)}
+.sig{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap}.sig b{display:block;font:700 44px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--fg2)}.sig span{font-size:14px;color:var(--mut)}
 :root[data-theme=dark] .sig b{color:var(--brass2)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sig b{color:var(--brass2)}}
 @media(max-width:860px){.intro .wrap{grid-template-columns:1fr}}
 </style>
@@ -111,7 +125,7 @@ header .btn{min-height:44px;padding:0 22px}
    <p class="body">Every desk has its own divider, power point and comfortable chair. The halls are air-conditioned, quiet by rule, and covered by CCTV all day. You bring the books. We take care of the rest.</p>
    <div class="sig"><div><b>19 hrs</b><span>open every day</span></div><div><b id="sTot">76</b><span>personal desks</span></div><div><b>12+</b><span>amenities included</span></div></div>
   </div>
-  <div class="stack rv"><img class="a" src="assets/pro.jpg" alt="Professional working on a laptop at a desk with brass-framed dividers"><img class="b" src="assets/lockers.jpg" alt="Dark green personal lockers with brass number plates"></div>
+  <div class="stack rv"><img class="a" data-par="-0.04" src="assets/pro.jpg" alt="Professional working on a laptop at a desk with brass-framed dividers"><img class="b" data-par="0.08" src="assets/lockers.jpg" alt="Dark green personal lockers with brass number plates"></div>
  </div>
 </section>
 
@@ -120,13 +134,13 @@ header .btn{min-height:44px;padding:0 22px}
 .sp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,88px);align-items:center;margin-top:clamp(48px,7vw,96px)}
 .sp:nth-child(even) .ph{order:2}
 .sp .ph{aspect-ratio:4/3;overflow:hidden;border-radius:4px}
-.sp .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.sp:hover .ph img{transform:scale(1.04)}
-.sp .num{font:italic 400 20px "Instrument Serif",serif;color:var(--brass)}
-.sp h3{font-size:clamp(34px,4vw,48px);margin:8px 0 16px}
+.sp .ph img{width:100%;height:115%;margin-top:-7%;object-fit:cover}
+.sp .num{font:500 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--brass)}
+.sp h3{font-size:clamp(28px,3.2vw,40px);margin:8px 0 16px}
 .sp p{color:var(--mut);margin:0 0 22px;max-width:440px}
 .sp ul{list-style:none;padding:0;margin:0 0 28px;border-top:1px solid var(--line)}
 .sp li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}.sp li span{color:var(--mut);text-align:end}
-.sp .from{display:flex;align-items:baseline;gap:10px;margin-bottom:24px}.sp .from b{font:400 40px "Instrument Serif",serif}.sp .from span{color:var(--mut);font-size:14px}
+.sp .from{display:flex;align-items:baseline;gap:10px;margin-bottom:24px}.sp .from b{font:700 40px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}.sp .from span{color:var(--mut);font-size:14px}
 .link{font-weight:700;text-decoration:none;display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid var(--brass);padding-bottom:4px;min-height:44px;transition:gap .25s}
 .link:hover{gap:16px}
 @media(max-width:860px){.sp{grid-template-columns:1fr}.sp:nth-child(even) .ph{order:0}}
@@ -136,19 +150,19 @@ header .btn{min-height:44px;padding:0 22px}
   <div class="rv" style="max-width:720px"><div class="kick">The spaces</div><h2>Three ways to work, <em>one calm address.</em></h2></div>
   <div>
    <div class="sp rv">
-    <div class="ph"><img src="assets/hero.jpg" alt="Study hall rows with frosted glass dividers"></div>
+    <div class="ph reveal-img"><img data-par="0.06" src="assets/hero.jpg" alt="Study hall rows with frosted glass dividers"></div>
     <div><div class="num">01</div><h3>AC Study Hall</h3><p>Long rows of personal desks with frosted dividers, in a cool and completely silent hall. Made for exam preparation and long reading hours.</p>
      <ul><li>Best for<span>Group exams, banking, UPSC</span></li><li>Desk<span>Personal, with divider and power</span></li><li>Also available<span>Non-AC hall from ₹1,800</span></li></ul>
      <div class="from"><b>₹2,500</b><span>per month</span></div><a class="link" href="#book" data-h="0">Choose a seat &rarr;</a></div>
    </div>
    <div class="sp rv">
-    <div class="ph"><img src="assets/pro.jpg" alt="Co-working desk with laptop, coffee mug and notebook" style="object-position:center 30%"></div>
+    <div class="ph reveal-img"><img data-par="0.06" src="assets/pro.jpg" alt="Co-working desk with laptop, coffee mug and notebook" style="object-position:center 30%"></div>
     <div><div class="num">02</div><h3>Co-working desks</h3><p>Larger desks and ergonomic chairs for remote workers, freelancers and founders, with Wi-Fi that keeps up with your video calls.</p>
      <ul><li>Best for<span>Remote work, freelancers</span></li><li>Desk<span>Larger desk, ergonomic chair</span></li><li>Access<span>Discussion area included</span></li></ul>
      <div class="from"><b>₹3,500</b><span>per month</span></div><a class="link" href="#book" data-h="2">Choose a desk &rarr;</a></div>
    </div>
    <div class="sp rv">
-    <div class="ph"><img src="assets/cabin.jpg" alt="Private glass cabin with a four-seat oak table and whiteboard"></div>
+    <div class="ph reveal-img"><img data-par="0.06" src="assets/cabin.jpg" alt="Private glass cabin with a four-seat oak table and whiteboard"></div>
     <div><div class="num">03</div><h3>Private cabins</h3><p>Glass-walled cabins with a whiteboard for small teams and study groups who need to talk without disturbing anyone.</p>
      <ul><li>Best for<span>Teams of 2 to 4, study groups</span></li><li>Includes<span>Whiteboard, power, Wi-Fi</span></li><li>Booking<span>Daily or monthly</span></li></ul>
      <div class="from"><b>On request</b><span>call for team pricing</span></div><a class="link" href="#book" data-h="2" data-cab="1">Book a cabin &rarr;</a></div>
@@ -168,9 +182,9 @@ header .btn{min-height:44px;padding:0 22px}
 .pc{padding:36px 32px 8px 0;border-right:1px solid rgba(255,255,255,.12)}
 .pc+.pc{padding-left:32px}.pc:last-child{border-right:0}
 .pc .t{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pc h3{font-size:30px}
+.pc h3{font-size:22px}
 .pc .badge{font-size:12px;font-weight:700;color:#1a1406;background:var(--brass2);padding:4px 10px;border-radius:999px;white-space:nowrap}
-.pc .pr{font:400 clamp(52px,5.4vw,72px)/1 "Instrument Serif",serif;color:var(--brass2);margin:26px 0 4px}
+.pc .pr{font:800 clamp(44px,4.6vw,60px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--brass2);margin:26px 0 4px}
 .pc .u{font-size:14px;opacity:.65}
 .pc ul{list-style:none;padding:0;margin:28px 0;display:grid;gap:12px;font-size:15px;opacity:.88}
 .pc li{padding-left:24px;position:relative}.pc li::before{content:"";position:absolute;left:0;top:12px;width:12px;height:1px;background:var(--brass2)}
@@ -181,7 +195,7 @@ header .btn{min-height:44px;padding:0 22px}
 <section class="plans" id="plans">
  <div class="wrap">
   <div class="top rv"><div><div class="kick" style="color:var(--brass2)">Plans & pricing</div><h2>Simple pricing. <em>No hidden charges.</em></h2></div><div class="seg" role="group" aria-label="Plan duration" id="dur"></div></div>
-  <div class="ptable rv" id="ptable"></div>
+  <div class="ptable rv stag" id="ptable"></div>
   <p class="note" id="pnote"></p>
  </div>
 </section>
@@ -206,14 +220,14 @@ header .btn{min-height:44px;padding:0 22px}
 .gap{grid-column:1/-1;height:8px}
 .leg{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px;font-size:13px;color:var(--mut)}.leg span{display:flex;align-items:center;gap:8px}.leg i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line);background:var(--bg)}
 .sum{padding:32px;display:flex;flex-direction:column}
-.sum h3{font-size:30px}
+.sum h3{font-size:24px}
 .sum dl{display:grid;grid-template-columns:auto 1fr;gap:12px;margin:22px 0 6px;font-size:15px;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .sum dt{color:var(--mut)}.sum dd{margin:0;text-align:end;font-weight:600}
 label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 6px}
-input,select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px Manrope,sans-serif;padding:0 14px;transition:border-color .2s}
+input,select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px;transition:border-color .2s}
 input:focus,select:focus{border-color:var(--brass);outline:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 16px}.tot b{font:400 42px "Instrument Serif",serif}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 16px}.tot b{font:700 42px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
 #paybtn{width:100%}#paybtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .hint{font-size:13px;color:var(--mut);text-align:center;margin-top:12px}
 @media(max-width:940px){.bk{grid-template-columns:1fr}.map{border-right:0;border-bottom:1px solid var(--line)}}
@@ -262,7 +276,7 @@ input:focus,select:focus{border-color:var(--brass);outline:none}
   <div class="rv">
    <div class="kick">Amenities</div>
    <h2>Everything you need. <em>Nothing you don't.</em></h2>
-   <div class="alist" id="alist"></div>
+   <div class="alist stag" id="alist"></div>
   </div>
  </div>
 </section>
@@ -290,16 +304,16 @@ input:focus,select:focus{border-color:var(--brass);outline:none}
 
 <style>
 .quote{background:var(--fg);color:#fff;text-align:center}
-.quote blockquote{margin:0 auto;max-width:900px;font:400 clamp(30px,4vw,50px)/1.18 "Instrument Serif",serif}
+.quote blockquote{margin:0 auto;max-width:900px;font:600 clamp(26px,3.4vw,42px)/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
 .quote blockquote em{color:var(--brass2)}
 .quote .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:72px;text-align:left;border-top:1px solid rgba(255,255,255,.15)}
-.quote .steps div{padding-top:24px}.quote .steps b{font:italic 400 22px "Instrument Serif",serif;color:var(--brass2)}.quote .steps p{margin:8px 0 0;opacity:.85;font-size:15px}
+.quote .steps div{padding-top:24px}.quote .steps b{font:500 22px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--brass2)}.quote .steps p{margin:8px 0 0;opacity:.85;font-size:15px}
 @media(max-width:760px){.quote .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="quote">
  <div class="wrap">
   <blockquote class="rv">Book online in a minute. Walk in, <em>scan your pass</em>, and start studying.</blockquote>
-  <div class="steps rv">
+  <div class="steps rv stag">
    <div><b>01</b><p>Pick a plan and your desk</p></div><div><b>02</b><p>Pay securely by UPI</p></div><div><b>03</b><p>Get your QR pass on WhatsApp</p></div><div><b>04</b><p>Scan at the entrance and focus</p></div>
   </div>
  </div>
@@ -320,13 +334,13 @@ details p{margin:0 0 24px;color:var(--mut);max-width:600px}
 <section class="faq" id="faq">
  <div class="wrap">
   <div class="side rv"><div class="kick">FAQ</div><h2>Good <em>questions.</em></h2><p>Can't find your answer? Message us on WhatsApp at +91 78938 87178 and we'll reply within minutes.</p><a class="btn b-dark" href="https://wa.me/917893887178?text=Hi%20V%20SPACE%2C%20I%20have%20a%20question">Chat on WhatsApp</a></div>
-  <div class="rv" id="faqs"></div>
+  <div class="rv stag" id="faqs"></div>
  </div>
 </section>
 
 <style>
 .visit{position:relative;color:#fff;padding:0;background:#0e2a1e;overflow:hidden}
-.visit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.visit>img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;opacity:.3}
 .visit .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-top:clamp(80px,10vw,128px);padding-bottom:clamp(80px,10vw,128px);align-items:end}
 .visit h2 em{color:var(--brass2)}
 .vi{border-top:1px solid rgba(255,255,255,.2)}
@@ -337,11 +351,11 @@ details p{margin:0 0 24px;color:var(--mut);max-width:600px}
 footer{background:#08180f;color:rgba(255,255,255,.6);font-size:14px;padding:32px 0 110px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}footer a{color:var(--brass2)}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(14,42,30,.95);backdrop-filter:blur(12px);color:#fff;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);transform:translateY(120px);transition:transform .4s}
-.mbar.on{transform:none}.mbar small{display:block;opacity:.7;font-size:12px}.mbar b{font:400 22px "Instrument Serif",serif}.mbar .btn{min-height:46px}
+.mbar.on{transform:none}.mbar small{display:block;opacity:.7;font-size:12px}.mbar b{font:700 22px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}.mbar .btn{min-height:46px}
 @media(max-width:900px){.mbar{display:flex}}
 </style>
 <section class="visit" id="visit">
- <img src="assets/hero.jpg" alt="" aria-hidden="true">
+ <img data-par="0.15" src="assets/hero.jpg" alt="" aria-hidden="true">
  <div class="wrap">
   <div class="rv"><div class="kick" style="color:var(--brass2)">Visit us</div><h2>Come see it <em>for yourself.</em></h2>
    <div class="cta"><a class="btn b-brass" href="https://www.google.com/maps/search/?api=1&query=V+SPACE+Study+Hall+KGR+Enclave+Ameenpur">Get directions</a><a class="btn b-line" href="https://wa.me/917893887178">WhatsApp us</a></div></div>
@@ -361,7 +375,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .modal.on{display:flex;animation:fd .25s}@keyframes fd{from{opacity:0}}
 .sheet{position:relative;background:var(--paper);border-radius:8px;width:min(420px,100%);max-height:94vh;overflow:auto;padding:34px 28px 28px;text-align:center;animation:up .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(24px);opacity:0}}
-.sheet h3{font-size:34px}
+.sheet h3{font-size:26px}
 .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px}
 .qr{width:200px;height:200px;margin:22px auto;padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px}.qr svg{width:100%;height:100%}
 .apps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}.apps span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
@@ -378,9 +392,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 body.admin>header,body.admin>section,body.admin>footer,body.admin>.mbar{display:none}body.admin #adminView{display:block}
 .atop{background:var(--fg);color:#fff}.atop .wrap{display:flex;align-items:center;gap:16px;height:72px}.atop a.back{margin-left:auto;color:#fff;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--paper);border-radius:6px;margin:28px 0 20px}
-.kpi{padding:24px;border-right:1px solid var(--line)}.kpi:last-child{border:0}.kpi span{font-size:13px;color:var(--mut)}.kpi b{display:block;font:400 40px "Instrument Serif",serif;margin:6px 0 2px}.kpi small{color:#15803d;font-weight:600;font-size:13px}
+.kpi{padding:24px;border-right:1px solid var(--line)}.kpi:last-child{border:0}.kpi span{font-size:13px;color:var(--mut)}.kpi b{display:block;font:700 40px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;margin:6px 0 2px}.kpi small{color:#15803d;font-weight:600;font-size:13px}
 .ag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px}.card h3{font:700 16px Manrope,sans-serif}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px}.card h3{font:700 16px Inter,sans-serif}
 .occ{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:18px}.occ i{aspect-ratio:1;border-radius:5px;background:var(--fg2)}.occ i.f{background:light-dark(#ebe8e0,#1b3326)}.occ i.d{background:#c2410c}
 .ren{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.ren:last-child{border:0}
 .av{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
@@ -469,7 +483,7 @@ $('bform').addEventListener('submit',e=>{e.preventDefault();if($('paybtn').disab
 });
 function success(){
  const id='VS'+(Math.floor(Math.random()*90000)+10000),nm=$('bname').value.trim(),dt=new Date($('bdate').value+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
- open(`<div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h3 id="mt">You're booked, ${nm.split(' ')[0]}.</h3><p class="note">Your seat pass is on its way to WhatsApp +91 ${$('bphone').value}</p><div class="pass"><div style="display:flex;gap:16px;align-items:center;margin-bottom:14px"><div style="width:88px;height:88px;background:#fff;border-radius:6px;padding:6px;flex:none">${qr(+id.slice(2))}</div><div><div style="opacity:.7;font-size:13px">Seat pass</div><div style="font:400 34px/1.1 'Instrument Serif',serif;color:var(--brass2)">${seatLabel()}</div><div style="font-size:14px;opacity:.85">${H[hall].n}</div></div></div><div class="r"><span>Booking ID</span><b>${id}</b></div><div class="r"><span>Plan</span><b>${cap(dur)}</b></div><div class="r"><span>Starts</span><b>${dt}</b></div><div class="r"><span>Paid</span><b>${fmt(price())}</b></div></div><p class="note" style="margin-bottom:16px">Show this QR at the entrance to check in.</p><button class="btn b-brass" data-close>Done</button>`);
+ open(`<div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h3 id="mt">You're booked, ${nm.split(' ')[0]}.</h3><p class="note">Your seat pass is on its way to WhatsApp +91 ${$('bphone').value}</p><div class="pass"><div style="display:flex;gap:16px;align-items:center;margin-bottom:14px"><div style="width:88px;height:88px;background:#fff;border-radius:6px;padding:6px;flex:none">${qr(+id.slice(2))}</div><div><div style="opacity:.7;font-size:13px">Seat pass</div><div style="font:700 30px/1.1 'Plus Jakarta Sans',sans-serif;color:var(--brass2)">${seatLabel()}</div><div style="font-size:14px;opacity:.85">${H[hall].n}</div></div></div><div class="r"><span>Booking ID</span><b>${id}</b></div><div class="r"><span>Plan</span><b>${cap(dur)}</b></div><div class="r"><span>Starts</span><b>${dt}</b></div><div class="r"><span>Paid</span><b>${fmt(price())}</b></div></div><p class="note" style="margin-bottom:16px">Show this QR at the entrance to check in.</p><button class="btn b-brass" data-close>Done</button>`);
  if(seat<100)H[hall].taken.push(seat);seat=null;$('bform').reset();$('bdate').value=today();renderSeats();updSum();
 }
 
@@ -493,6 +507,19 @@ function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');cl
 function route(){close();const a=location.hash==='#admin';document.body.classList.toggle('admin',a);if(a)scrollTo(0,0)}
 addEventListener('hashchange',route);
 renderPlans();renderSeats();updSum();route();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('body>section').forEach((el,i)=>el.style.zIndex=i+1);
+let lenis=null;
+try{if(!calm&&window.Lenis){lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){lenis=null}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!lenis)return;const id=a.getAttribute('href');if(id==='#admin'||id.length<2)return;const t=document.querySelector(id);if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:id==='#top'?0:-70})});
+const par=[...document.querySelectorAll('[data-par]')];
+const tick=()=>{if(calm)return;const vh=innerHeight;for(const el of par){const r=el.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;const c=(r.top+r.height/2-vh/2);el.style.transform=`translate3d(0,${(-c*+el.dataset.par).toFixed(1)}px,0)`}};
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});tick();
 }
 </script>
 </body>
