@@ -90,6 +90,7 @@ header .btn{min-height:44px;padding:0 22px}
   <source media="(max-width:700px)" srcset="assets/hero-m.jpg">
   <img src="assets/hero.jpg" alt="Sunlit study hall with oak desks, brass lamps and a deep green wall">
  </picture>
+ <div class="hbadge"><i></i>Open today · 5 AM – 12 AM</div>
  <div class="wrap">
   <h1>A calm place for <em>serious</em> work.</h1>
   <p>A premium study hall and co-working space for exam aspirants, students and professionals. Quiet desks, fast Wi-Fi, open from 5 AM to midnight.</p>
@@ -420,11 +421,23 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <style>
 /* phone refinements */
 @media(max-width:600px){
+
+ .hbadge{display:none}
+ .hero{display:block;min-height:0;background:var(--fg)}
+ .hero picture{position:relative;display:block;overflow:hidden;height:58svh;min-height:380px;max-height:560px;inset:auto}
+ .hero picture img{position:absolute;inset:0;width:100%;height:100%;object-position:center 88%}
+ .hero::after{display:none}
+ .hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,42,30,.55) 0%,rgba(14,42,30,0) 26%,rgba(14,42,30,0) 50%,rgba(14,42,30,.7) 80%,var(--fg) 100%)}
+ .hbadge{display:flex;align-items:center;gap:8px;position:absolute;left:20px;top:84px;z-index:3;background:rgba(10,30,21,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;animation:hin 1s .2s both}
+ .hbadge i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+ .hero .wrap{padding-top:0;margin-top:-72px;padding-bottom:36px}
+ .hero h1{font-size:clamp(38px,10.6vw,48px);max-width:none}
+ .hero p{opacity:.8}
+ .facts{border-top-color:rgba(255,255,255,.14)}
  .wrap{padding:0 20px}
  section{padding:64px 0}
  header .wrap{height:64px;gap:12px}.logo small{display:none}.logo b{font-size:19px}.logo svg{width:30px;height:30px}
  header .btn{min-height:40px;padding:0 16px;font-size:14px}
- .hero .wrap{padding-top:96px;padding-bottom:28px}
  .hero h1{font-size:clamp(40px,11.5vw,52px);letter-spacing:-.04em}
  .hero p{font-size:16px;margin:18px 0 26px}
  .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .cta .btn{padding:0 12px;font-size:14px;min-height:50px}
