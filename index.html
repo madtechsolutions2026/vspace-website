@@ -91,7 +91,6 @@ header .btn{min-height:44px;padding:0 22px}
   <img src="assets/hero.jpg" alt="Sunlit study hall with oak desks, brass lamps and a deep green wall">
  </picture>
  <div class="wrap">
-  <div class="kick" style="color:var(--brass2)">Ameenpur, Hyderabad</div>
   <h1>A calm place for <em>serious</em> work.</h1>
   <p>A premium study hall and co-working space for exam aspirants, students and professionals. Quiet desks, fast Wi-Fi, open from 5 AM to midnight.</p>
   <div class="cta"><a class="btn b-brass" href="#book">Reserve your seat</a><a class="btn b-line" href="#spaces">Explore the space</a></div>
@@ -418,6 +417,49 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<style>
+/* phone refinements */
+@media(max-width:600px){
+ .wrap{padding:0 20px}
+ section{padding:64px 0}
+ header .wrap{height:64px;gap:12px}.logo small{display:none}.logo b{font-size:19px}.logo svg{width:30px;height:30px}
+ header .btn{min-height:40px;padding:0 16px;font-size:14px}
+ .hero .wrap{padding-top:96px;padding-bottom:28px}
+ .hero h1{font-size:clamp(40px,11.5vw,52px);letter-spacing:-.04em}
+ .hero p{font-size:16px;margin:18px 0 26px}
+ .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .cta .btn{padding:0 12px;font-size:14px;min-height:50px}
+ .facts{margin-top:36px}.facts div{padding:16px 10px 0 0}.facts b{font-size:22px}.facts span{font-size:12.5px}
+ h2{font-size:clamp(30px,8.4vw,38px)}
+ .intro .lead{font-size:24px}.intro p.body{font-size:16px}
+ .sig{gap:28px}.sig b{font-size:34px}
+ .stack{aspect-ratio:1/1;margin-top:8px}
+ .sp{margin-top:56px;gap:22px}.sp h3{font-size:28px}
+ .sp .from{flex-wrap:wrap;gap:4px 10px}.sp .from b{font-size:32px}
+ .sp li{font-size:14px}
+ .plans .top{gap:20px}.seg{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.seg button{padding:0 4px;font-size:13px}
+ .ptable{margin-top:28px}.pc,.pc+.pc{padding:26px 0 2px}.pc .pr{font-size:46px;margin:16px 0 2px}.pc ul{margin:18px 0 22px;gap:9px;font-size:14px}.pc .btn{margin-bottom:24px}
+ .book .head{margin-bottom:28px}
+ .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0;margin-bottom:18px;overflow:visible}
+ .tabs button{border:1px solid var(--line);border-radius:10px;padding:8px 4px;margin:0;font-size:12.5px;line-height:1.25;white-space:normal;text-align:center;min-height:52px}
+ .tabs button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg)}
+ .tabs .fr{display:block;font-weight:500;opacity:.75;font-size:11.5px}
+ .map,.sum{padding:18px}.mh{font-size:12px}.screen{margin-bottom:16px}
+ .seats{gap:5px}.seat{border-radius:7px;font-size:10.5px}.leg{gap:12px;font-size:12px}
+ .tot b{font-size:34px}
+ .amen .ph{aspect-ratio:4/3}
+ .alist{grid-template-columns:1fr 1fr;margin-top:28px;column-gap:14px}
+ .ai{flex-direction:column;gap:8px;padding:18px 0}.ai b{font-size:14.5px;line-height:1.3}.ai span{font-size:12.5px;line-height:1.4}
+ .real .head{margin-bottom:24px}.arr button{width:46px;height:46px}
+ .gal{gap:12px;padding:0 20px}.gal figure{height:auto;aspect-ratio:4/5;width:78vw}.gal img{width:100%;height:100%;object-fit:cover;max-width:none}
+ .quote .steps{margin-top:44px;gap:18px}
+ summary{font-size:16px;padding:20px 0}
+ .vi div{flex-direction:column;gap:2px;padding:16px 0}.vi b{text-align:left}
+ .visit .cta{display:grid;grid-template-columns:1fr 1fr}
+ .mbar{left:10px;right:10px;bottom:10px;padding:6px 6px 6px 18px}
+ .sheet{padding:30px 20px 22px}.qr{width:180px;height:180px}
+}
+
+</style>
 
 <script>
 {
@@ -447,7 +489,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-h]');if(a)
 const H=[{n:'AC Study Hall',cols:8,count:40,taken:[1,2,5,9,10,11,14,17,18,22,23,26,27,30,33,34,38]},{n:'Non-AC Hall',cols:8,count:24,taken:[3,4,7,12,13,16,20,21]},{n:'Co-working',cols:6,count:12,taken:[2,5,8,11],cabins:2}];
 let hall=0,seat=null;
 function renderSeats(){
- $('halls').innerHTML=H.map((h,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===hall}">${h.n} · ${h.count-h.taken.length} free</button>`).join('');
+ $('halls').innerHTML=H.map((h,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===hall}">${h.n}<span class="fr"> · ${h.count-h.taken.length} free</span></button>`).join('');
  const h=H[hall];let s='';
  for(let n=1;n<=h.count;n++){const t=h.taken.includes(n),w=n%h.cols===1||n%h.cols===0;s+=`<button type="button" class="seat" data-s="${n}" ${t?'disabled aria-label="Seat '+n+' booked"':'aria-label="Seat '+n+(w?', window':'')+'"'} aria-pressed="${seat===n}">${w?'W':''}${n}</button>`;if(n%(h.cols*2)===0&&n<h.count)s+='<div class="gap"></div>'}
  if(h.cabins){s+='<div class="gap"></div>';for(let c=1;c<=h.cabins;c++)s+=`<button type="button" class="seat cab" data-s="${100+c}" aria-pressed="${seat===100+c}">Private cabin ${c}</button>`}
